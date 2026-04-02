@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>恋爱中介锁</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #fff0f5; /* 浅粉色背景 */
+            font-family: "Microsoft YaHei", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* 装饰爱心 */
+        .heart {
+            position: fixed;
+            color: #ffb6c1;
+            font-size: 20px;
+            opacity: 0.6;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 350px;
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            color: #ff69b4; /* 大开头粉色 */
+            font-size: 2.5rem;
+            margin: 0;
+        }
+
+        .sub-heading {
+            font-size: 1.2rem;
+            color: #444;
+            margin: 10px 0 20px 0;
+        }
+
+        /* 照片框 */
+        .photo-frame {
+            width: 100%;
+            border: 8px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.3s;
+            background: #eee;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.02);
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        .hint {
+            margin-top: 15px;
+            color: #ff69b4;
+            font-weight: bold;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0.3; } }
+
+        /* 第二页样式 */
+        #page2 {
+            display: none;
+            text-align: left;
+        }
+
+        .info-card {
+            background: #fff9fb;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #ffe4e8;
+            line-height: 1.8;
+            color: #444;
+            margin: 15px 0;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ffb6c1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart" style="top:10%; left:10%">❤</div>
+    <div class="heart" style="top:20%; right:15%">❤</div>
+    <div class="heart" style="bottom:15%; left:20%">❤</div>
+
+    <div class="container">
+        <div id="page1">
+            <h1>恋爱中介锁</h1>
+            <div class="sub-heading">本期男嘉宾</div>
+            <div class="photo-frame" onclick="showPage(2)">
+                <img src="https://i.im.ge/2026/04/02/epmVn6.IMG-5982.jpeg" alt="嘉宾照片1">
+            </div>
+            <div class="hint">点开试试</div>
+        </div>
+
+        <div id="page2">
+            <div class="photo-frame" style="height: 200px; margin-bottom: 15px;">
+                <img src="https://i.im.ge/2026/04/02/epmKxz.IMG-5983.jpeg" alt="嘉宾照片2">
+            </div>
+            <div class="info-card">
+                <b style="color:#ff69b4; font-size:1.1rem;">昌华第一校草（已退学）</b><br>
+                ⭐ 王者荣耀缅甸第一露娜<br>
+                ⭐ 性格：奶狗与狼狗之间可切换<br>
+                ⭐ 兴趣爱好：当一个合格的机长<br>
+                ⭐ 理想伴侣：刘亦菲
+            </div>
+            <p style="color:#ff69b4; font-weight:bold; margin: 0 0 10px 0;">有兴趣的话请联系：</p>
+            <input type="text" placeholder="姓名">
+            <input type="text" placeholder="联系方式">
+            <button class="btn" onclick="showPage(1)">返回首页</button>
+        </div>
+    </div>
+
+    <script>
+        function showPage(num) {
+            if (num === 2) {
+                document.getElementById('page1').style.display = 'none';
+                document.getElementById('page2').style.display = 'block';
+            } else {
+                document.getElementById('page1').style.display = 'block';
+                document.getElementById('page2').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
